@@ -1,0 +1,4 @@
+OPTS= -DLINUX -DALSA -DDSD -DFAAD -DSNAP
+EXECUTABLE ?= ./squeezelite-R2-snap
+
+include Makefile

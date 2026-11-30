@@ -19,6 +19,7 @@
  */
 
 #include "squeezelite.h"
+#include "snap.h"
 
 #include <signal.h>
 
@@ -116,6 +117,9 @@ static void usage(const char *argv0) {
 #endif
 #if LINUX || FREEBSD
 		   "  -z \t\t\tDaemonize\n"
+#if SNAP
+                   "  -K [buffer_ms]\tEnable Str@mbo Connect (SNAP) direct audio receiver (default buffer: 20 ms)\n"
+#endif
 #endif
 		   "  -t \t\t\tLicense terms\n"
 		   "  -? \t\t\tDisplay this help text\n"
@@ -168,7 +172,7 @@ static void usage(const char *argv0) {
 		   " IR"
 #endif
 #if DSD
-		   " DSD"
+		   " DSD SNAP"
 #endif
 #if LINKALL
 		   " LINKALL"
@@ -224,6 +228,10 @@ int main(int argc, char **argv) {
 	char *output_params = NULL;
 	unsigned idle = 0;
 	bool lms_downsample = true;
+#if SNAP
+	bool snap_enable = false;
+	unsigned snap_buffer_ms = 20;
+#endif
 #if LINUX || FREEBSD
 	bool daemonize = false;
 	char *pidfile = NULL;
@@ -276,7 +284,7 @@ int main(int argc, char **argv) {
 				   , opt) && optind < argc - 1) {
 			optarg = argv[optind + 1];
 			optind += 2;
-		} else if (strstr("ltxz?"
+		} else if (strstr("Kltxz?"
 #if ALSA
 						  "L"
 #endif
@@ -513,6 +521,14 @@ int main(int argc, char **argv) {
 		case 'z':
 			daemonize = true;
 			break;
+#if SNAP
+		case 'K':
+			snap_enable = true;
+			if (optind < argc && argv[optind] && argv[optind][0] != '-') {
+				snap_buffer_ms = atoi(argv[optind++]);
+			}
+			break;
+#endif
 #endif
 		case 't':
 			license();
@@ -634,7 +650,13 @@ int main(int argc, char **argv) {
 		exit(1);
 	}
 
+	#if SNAP
+	if (snap_enable) {
+		snap_init(log_output, name ? name : "Strambo-SNAP", snap_buffer_ms);
+	}
+#endif
 	slimproto(log_slimproto, server, mac, name, namefile, modelname, lms_downsample);
+	snap_close();
 
 	decode_close();
 	stream_close();

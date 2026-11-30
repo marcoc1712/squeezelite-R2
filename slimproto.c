@@ -777,6 +777,12 @@ in_addr_t discover_server(void) {
 #define FIXED_CAP_LEN 256
 #define VAR_CAP_LEN   128
 
+void slimproto_notify_stop(void) {
+	if (sock >= 0) {
+		sendSTAT("STMu", 0);
+	}
+}
+
 void slimproto(log_level level, char *server, u8_t mac[6], const char *name, const char *namefile, const char *modelname, bool lms_downsample) {
 	struct sockaddr_in serv_addr;
 	static char fixed_cap[FIXED_CAP_LEN], var_cap[VAR_CAP_LEN] = "";
