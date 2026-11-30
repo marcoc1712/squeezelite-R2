@@ -6,6 +6,17 @@ build time: * libasound2 * libflac * libmad0 * libvorbis * libmpg123
 All above libraries are dynamically loaded and optional at runtime, meaning that 
 these libraries are only required on the build machine.
 
+sudo apt update && sudo apt install -y \
+  build-essential \
+  git \
+  libasound2-dev \
+  libflac-dev \
+  libmad0-dev \
+  libvorbis-dev \
+  libfaad-dev \
+  libmpg123-dev \
+  libsoxr-dev
+
 It also optionally supports the following libraries which may be enabled by 
 defining additional build options: * libsoxr * libffmpeg * libfaad
 

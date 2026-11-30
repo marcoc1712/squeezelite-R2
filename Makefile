@@ -14,7 +14,7 @@ OPT_IR      = -DIR
 
 SOURCES = \
 	main.c slimproto.c buffer.c stream.c utils.c \
-	output.c output_alsa.c output_pa.c output_stdout.c output_pack.c decode.c \
+	output.c output_alsa.c output_pa.c output_stdout.c output_pack.c snap.c decode.c \
 	flac.c pcm.c mad.c vorbis.c mpg.c
 
 SOURCES_FAAD	 = faad.c
