@@ -145,12 +145,12 @@ static void *snap_audio_worker(void *arg) {
 		u32_t now = gettime_ms();
 
 		if (n < 0) {
-			if (snap_active && (now - last_rx_ms > 1000)) {
+			if (snap_active && (now - last_rx_ms > 3000)) {
 				snap_stop_stream();
 				current_rate = 0;
 				current_fmt = 0;
 			}
-			if (snap_yielded && (now - last_rx_ms > 1000)) {
+			if (snap_yielded && (now - last_rx_ms > 3000)) {
 				snap_yielded = false;
 			}
 			continue;
