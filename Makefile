@@ -11,11 +11,12 @@ OPT_LINKALL = -DLINKALL
 OPT_RESAMPLE= -DRESAMPLE
 OPT_VIS     = -DVISEXPORT
 OPT_IR      = -DIR
+OPT_SNAP    = -DSNAP
 
 SOURCES = \
 	main.c slimproto.c buffer.c stream.c utils.c \
-	output.c output_alsa.c output_pa.c output_stdout.c output_pack.c snap.c decode.c \
-	flac.c pcm.c mad.c vorbis.c mpg.c
+	output.c output_alsa.c output_pa.c output_stdout.c output_pack.c decode.c \
+	flac.c pcm.c mad.c vorbis.c mpg.c 
 
 SOURCES_FAAD	 = faad.c
 SOURCES_DSD      = dsd.c dop.c dsd2pcm/dsd2pcm.c
@@ -23,10 +24,11 @@ SOURCES_FF       = ffmpeg.c
 SOURCES_RESAMPLE = process.c resample.c
 SOURCES_VIS      = output_vis.c
 SOURCES_IR       = ir.c
+SOURCES_SNAP     = snap.c
 
 LINK_LINUX       = -ldl
 
-LINKALL          = -lFLAC -lmad -lvorbisfile -lmpg123
+LINKALL          = -lFLAC -lmad -lvorbisfile -lmpg123 
 LINKALL_FAAD	 = -lfaad
 LINKALL_FF       = -lavcodec -lavformat -lavutil
 LINKALL_RESAMPLE = -lsoxr
@@ -51,6 +53,9 @@ ifneq (,$(findstring $(OPT_RESAMPLE), $(CFLAGS)))
 endif
 ifneq (,$(findstring $(OPT_VIS), $(CFLAGS)))
 	SOURCES += $(SOURCES_VIS)
+endif
+ifneq (,$(findstring $(OPT_SNAP), $(CFLAGS) $(OPTS)))
+	SOURCES += $(SOURCES_SNAP)
 endif
 ifneq (,$(findstring $(OPT_IR), $(CFLAGS)))
 	SOURCES += $(SOURCES_IR)
