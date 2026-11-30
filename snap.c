@@ -200,7 +200,7 @@ static void *snap_audio_worker(void *arg) {
 			LOCK_O;
 			output.track_start = outputbuf->writep;
 			output.next_sample_rate = rate;
-			output.threshold = 1;
+			output.threshold = (rate * snap_target_ms) / 1000;
 			output.fade = FADE_INACTIVE; if (output.gainL == 0 && output.gainR == 0) { output.gainL = 0x10000; output.gainR = 0x10000; }
 #if DSD
 			output.next_fmt = PCM;
@@ -230,21 +230,21 @@ static void *snap_audio_worker(void *arg) {
 			unsigned samples = chunk * 2;
 
 			if (fmt == SNAP_FMT_PCM_16) {
-				while (samples--) {
-					*optr++ = ((u32_t)iptr[0]) << 16 | ((u32_t)iptr[1]) << 24;
-					iptr += 2;
-				}
-			} else if (fmt == SNAP_FMT_PCM_24_3LE) {
-				while (samples--) {
-					*optr++ = ((u32_t)iptr[0]) << 8 | ((u32_t)iptr[1]) << 16 | ((u32_t)iptr[2]) << 24;
-					iptr += 3;
-				}
-			} else if (fmt == SNAP_FMT_PCM_32) {
-				while (samples--) {
-					*optr++ = ((u32_t)iptr[0]) | ((u32_t)iptr[1]) << 8 | ((u32_t)iptr[2]) << 16 | ((u32_t)iptr[3]) << 24;
-					iptr += 4;
-				}
-			}
+                                while (samples--) {
+                                        *optr++ = ((u32_t)*(iptr + 0)) << 16 | ((u32_t)*(iptr + 1)) << 24;
+                                        iptr += 2;
+                                }
+                        } else if (fmt == SNAP_FMT_PCM_24_3LE) {
+                                while (samples--) {
+                                        *optr++ = ((u32_t)*(iptr + 0)) << 8 | ((u32_t)*(iptr + 1)) << 16 | ((u32_t)*(iptr + 2)) << 24;
+                                        iptr += 3;
+                                }
+                        } else if (fmt == SNAP_FMT_PCM_32) {
+                                while (samples--) {
+                                        *optr++ = ((u32_t)*(iptr + 0)) | ((u32_t)*(iptr + 1)) << 8 | ((u32_t)*(iptr + 2)) << 16 | ((u32_t)*(iptr + 3)) << 24;
+                                        iptr += 4;
+                                }
+                        }
 
 			_buf_inc_writep(outputbuf, chunk * BYTES_PER_FRAME);
 			rem -= chunk;
